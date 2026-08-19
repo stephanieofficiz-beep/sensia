@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Sensia — système de design
+   Repris à l'identique du prototype : chaque jeton conserve sa valeur exacte.
+   Les variables sont déclarées dans @theme pour devenir des utilitaires
+   Tailwind (bg-surface, text-texte-2, font-titre, rounded-carte…), puis
+   redéfinies par thème — les utilitaires pointent sur var(), donc la bascule
+   clair / sombre reste purement CSS.
+   ========================================================================== */
+
+@theme {
+  --color-indigo: #5b51c4;
+  --color-indigo-fond: #eeebfb;
+  --color-indigo-texte: #2e2775;
+  --color-sur-indigo: #ffffff;
+
+  --color-oree: #2d5f4e;
+  --color-oree-fond: #e8f1ea;
+
+  --color-bg: #faf6f0;
+  --color-surface: #ffffff;
+  --color-bord: rgba(58, 46, 34, 0.11);
+
+  --color-texte: #2a2520;
+  --color-texte-2: #6b6157;
+  --color-texte-3: #9a8f82;
+
+  --color-aroma: #7a4a08;
+  --color-aroma-fond: #faeeda;
+  --color-phyto: #3b6d11;
+  --color-phyto-fond: #eaf3de;
+  --color-hippo: #6b4e2e;
+  --color-hippo-fond: #f6ede2;
+  --color-neuro: #1f4e6b;
+  --color-neuro-fond: #e4eff6;
+  --color-gemmo: #1f4e6b;
+  --color-gemmo-fond: #e4eff6;
+  --color-bach: #8a2b4e;
+  --color-bach-fond: #fbeaf0;
+  --color-homeo: #5b4a7a;
+  --color-homeo-fond: #efeaf7;
+  --color-micro: #0f6a5c;
+  --color-micro-fond: #e1f3ee;
+  --color-vita: #a34a2e;
+  --color-vita-fond: #fbeae3;
+  --color-compl: #8c3f73;
+  --color-compl-fond: #f8e9f3;
+  --color-support: #6e5a1f;
+  --color-support-fond: #f5f0de;
+  --color-alerte: #a32d2d;
+  --color-alerte-fond: #fcebeb;
+
+  /* couleur de l'onglet courant — surchargée par [data-tab] */
+  --color-accent: #5b51c4;
+
+  --radius-carte: 14px;
+
+  --font-ui: var(--police-ui), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-titre: var(--police-titre), "Iowan Old Style", Georgia, serif;
+  --font-bot: var(--police-titre), "Iowan Old Style", Georgia, serif;
+
+  --shadow-carte: 0 1px 2px rgba(58, 46, 34, 0.04);
+  --shadow-carte-survol: 0 3px 10px rgba(58, 46, 34, 0.07);
+  --shadow-douce: 0 1px 2px rgba(58, 46, 34, 0.03);
+  --shadow-reglage: 0 1px 2px rgba(58, 46, 34, 0.05);
+  --shadow-pastille: 0 3px 14px rgba(58, 46, 34, 0.13);
+
+  --animate-fondu: fondu 0.18s ease;
+  --animate-monte: monte 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes monte {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Thème sombre — mêmes jetons, valeurs nocturnes.
+   `sombre` explicite, ou `auto` accordé aux préférences du système.
+   ------------------------------------------------------------------------- */
+
+:root[data-theme="sombre"] {
+  --color-indigo: #ada4f2;
+  --color-indigo-fond: #332b7a;
+  --color-indigo-texte: #e9e6fc;
+  --color-sur-indigo: #1a1712;
+  --color-oree: #8fbf9f;
+  --color-oree-fond: #1e3329;
+  --color-bg: #1a1712;
+  --color-surface: #252119;
+  --color-bord: rgba(255, 246, 232, 0.13);
+  --color-texte: #f3eee5;
+  --color-texte-2: #b0a697;
+  --color-texte-3: #847a6d;
+  --color-aroma: #f0c486;
+  --color-aroma-fond: #432a06;
+  --color-phyto: #bedd97;
+  --color-phyto-fond: #26380f;
+  --color-hippo: #e2be94;
+  --color-hippo-fond: #3a2a16;
+  --color-neuro: #9bc8e4;
+  --color-neuro-fond: #12303f;
+  --color-gemmo: #9bc8e4;
+  --color-gemmo-fond: #12303f;
+  --color-bach: #f0a9c0;
+  --color-bach-fond: #43142a;
+  --color-homeo: #c3b4e4;
+  --color-homeo-fond: #2e2646;
+  --color-micro: #8fd6c4;
+  --color-micro-fond: #0c332c;
+  --color-vita: #f0ae92;
+  --color-vita-fond: #3e1a0c;
+  --color-compl: #e5a8d0;
+  --color-compl-fond: #3e1433;
+  --color-support: #dbc98a;
+  --color-support-fond: #332b0e;
+  --color-alerte: #f2a5a5;
+  --color-alerte-fond: #3d1616;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --color-indigo: #ada4f2;
+    --color-indigo-fond: #332b7a;
+    --color-indigo-texte: #e9e6fc;
+    --color-sur-indigo: #1a1712;
+    --color-oree: #8fbf9f;
+    --color-oree-fond: #1e3329;
+    --color-bg: #1a1712;
+    --color-surface: #252119;
+    --color-bord: rgba(255, 246, 232, 0.13);
+    --color-texte: #f3eee5;
+    --color-texte-2: #b0a697;
+    --color-texte-3: #847a6d;
+    --color-aroma: #f0c486;
+    --color-aroma-fond: #432a06;
+    --color-phyto: #bedd97;
+    --color-phyto-fond: #26380f;
+    --color-hippo: #e2be94;
+    --color-hippo-fond: #3a2a16;
+    --color-neuro: #9bc8e4;
+    --color-neuro-fond: #12303f;
+    --color-gemmo: #9bc8e4;
+    --color-gemmo-fond: #12303f;
+    --color-bach: #f0a9c0;
+    --color-bach-fond: #43142a;
+    --color-homeo: #c3b4e4;
+    --color-homeo-fond: #2e2646;
+    --color-micro: #8fd6c4;
+    --color-micro-fond: #0c332c;
+    --color-vita: #f0ae92;
+    --color-vita-fond: #3e1a0c;
+    --color-compl: #e5a8d0;
+    --color-compl-fond: #3e1433;
+    --color-support: #dbc98a;
+    --color-support-fond: #332b0e;
+    --color-alerte: #f2a5a5;
+    --color-alerte-fond: #3d1616;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Une couleur par onglet
+   ------------------------------------------------------------------------- */
+
+[data-tab] {
+  --color-accent: var(--color-indigo);
+}
+[data-tab="motifs"] {
+  --color-accent: #1e6fb0;
+}
+[data-tab="reseau"] {
+  --color-accent: #0e8074;
+}
+[data-tab="fiches"] {
+  --color-accent: #3c7a2a;
+}
+[data-tab="terrain"] {
+  --color-accent: #c06a0c;
+}
+[data-tab="emotions"] {
+  --color-accent: #9b3a72;
+}
+[data-tab="compta"] {
+  --color-accent: #55606e;
+}
+
+:root[data-theme="sombre"] [data-tab="motifs"] {
+  --color-accent: #7fb6e8;
+}
+:root[data-theme="sombre"] [data-tab="reseau"] {
+  --color-accent: #6fcfc0;
+}
+:root[data-theme="sombre"] [data-tab="fiches"] {
+  --color-accent: #96d07a;
+}
+:root[data-theme="sombre"] [data-tab="terrain"] {
+  --color-accent: #f0b968;
+}
+:root[data-theme="sombre"] [data-tab="emotions"] {
+  --color-accent: #e39bc4;
+}
+:root[data-theme="sombre"] [data-tab="compta"] {
+  --color-accent: #a9b4c2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] [data-tab="motifs"] {
+    --color-accent: #7fb6e8;
+  }
+  :root[data-theme="auto"] [data-tab="reseau"] {
+    --color-accent: #6fcfc0;
+  }
+  :root[data-theme="auto"] [data-tab="fiches"] {
+    --color-accent: #96d07a;
+  }
+  :root[data-theme="auto"] [data-tab="terrain"] {
+    --color-accent: #f0b968;
+  }
+  :root[data-theme="auto"] [data-tab="emotions"] {
+    --color-accent: #e39bc4;
+  }
+  :root[data-theme="auto"] [data-tab="compta"] {
+    --color-accent: #a9b4c2;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    background-image: radial-gradient(
+        120% 80% at 12% 0%,
+        rgba(140, 120, 80, 0.055),
+        transparent 60%
+      ),
+      radial-gradient(
+        90% 70% at 100% 100%,
+        rgba(91, 81, 196, 0.045),
+        transparent 55%
+      );
+    background-attachment: fixed;
+    color: var(--color-texte);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.72;
+    font-weight: 400;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Les champs héritent de la typographie de l'interface. */
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Utilitaires de composition — ce que Tailwind n'exprime pas en une classe
+   ------------------------------------------------------------------------- */
+
+@utility sans-barre {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Listes à puces : questions ouvertes, lecture émotionnelle */
+@utility liste-puces {
+  list-style: disc;
+  margin: 6px 0 0 18px;
+  & > li {
+    margin-bottom: 4px;
+  }
+}
+
+/* Le décor s'assombrit avec le thème — jamais avec l'état de l'application. */
+:root[data-theme="sombre"] .photo-decor {
+  filter: brightness(0.72);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .photo-decor {
+    filter: brightness(0.72);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Facture imprimable — mise en page A4 en points typographiques.
+   Volontairement hors thème : une facture s'imprime en noir sur blanc.
+   ------------------------------------------------------------------------- */
+
+#impression {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    margin: 0;
+    padding: 0;
+  }
+  .decor,
+  .enveloppe,
+  #detail {
+    display: none !important;
+  }
+  #impression {
+    display: block !important;
+  }
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+}
+
+#impression .fac {
+  color: #1c1a17;
+  font-family: var(--font-ui);
+  font-size: 12pt;
+  line-height: 1.65;
+}
+#impression .fac-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1.5pt solid #2d5f4e;
+  padding-bottom: 10pt;
+  margin-bottom: 22pt;
+}
+#impression .fac-marque {
+  font-family: var(--font-titre);
+  font-size: 20pt;
+  font-weight: 600;
+  color: #2d5f4e;
+  letter-spacing: 0.04em;
+}
+#impression .fac-sous {
+  font-size: 9pt;
+  color: #8b6f47;
+  margin-top: 2pt;
+}
+#impression .fac-num {
+  text-align: right;
+  font-size: 11pt;
+}
+#impression .fac-num strong {
+  font-family: var(--font-titre);
+  font-size: 14pt;
+  display: block;
+  color: #2d5f4e;
+}
+#impression .fac-cols {
+  display: flex;
+  gap: 30pt;
+  margin-bottom: 24pt;
+}
+#impression .fac-col {
+  flex: 1;
+}
+#impression .fac-lab {
+  font-size: 8.5pt;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8b6f47;
+  font-weight: 600;
+  margin-bottom: 4pt;
+}
+#impression table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16pt;
+}
+#impression th {
+  text-align: left;
+  font-size: 9pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #2d5f4e;
+  padding: 7pt 9pt;
+  font-weight: 600;
+}
+#impression th.d,
+#impression td.d {
+  text-align: right;
+}
+#impression td {
+  padding: 9pt;
+  border-bottom: 0.5pt solid #ccc;
+  font-size: 11.5pt;
+}
+#impression .fac-total {
+  text-align: right;
+  font-family: var(--font-titre);
+  font-size: 16pt;
+  font-weight: 600;
+  color: #2d5f4e;
+  margin-bottom: 20pt;
+}
+#impression .fac-note {
+  font-size: 9.5pt;
+  color: #4a453f;
+  line-height: 1.6;
+  border-left: 2.5pt solid #8fbf9f;
+  padding-left: 10pt;
+  margin-bottom: 12pt;
+}
+#impression .fac-pied {
+  margin-top: 26pt;
+  padding-top: 10pt;
+  border-top: 0.5pt solid #ccc;
+  font-size: 8.5pt;
+  color: #7a736a;
+  text-align: center;
+  line-height: 1.6;
+}
